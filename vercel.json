@@ -1,7 +1,10 @@
 {
   "services": {
     "client": {
-      "root": "client/"
+      "root": "client/",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
     },
     "server": {
       "root": "server/",
@@ -14,16 +17,8 @@
       "destination": { "service": "server" }
     },
     {
-      "source": "/assets/(.*)",
-      "destination": { "service": "client" }
-    },
-    {
-      "source": "/(.*\\.(?:ico|png|jpg|jpeg|svg|webp|json|txt))",
-      "destination": { "service": "client" }
-    },
-    {
       "source": "/(.*)",
-      "destination": { "service": "client", "path": "/index.html" }
+      "destination": { "service": "client" }
     }
   ]
 }
