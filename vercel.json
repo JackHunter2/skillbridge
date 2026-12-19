@@ -5,7 +5,7 @@
     },
     "server": {
       "root": "server/",
-      "framework": "express"
+      "entrypoint": "src/index.js"
     }
   },
   "rewrites": [
@@ -14,8 +14,12 @@
       "destination": { "service": "server" }
     },
     {
-      "source": "/(.*)",
+      "source": "/assets/(.*)",
       "destination": { "service": "client" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "client", "path": "/index.html" }
     }
   ]
 }
